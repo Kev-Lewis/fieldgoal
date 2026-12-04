@@ -36,7 +36,8 @@ characters = [
 ];
 
 options = {
-  theme: "pixel",
+  // The pixel theme needs WebGL; fall back to the canvas renderer without it.
+  theme: typeof PIXI !== "undefined" && PIXI.utils.isWebGLSupported() ? "pixel" : "dark",
   isPlayingBgm: true,
   isReplayEnabled: true,
   seed: 27,
